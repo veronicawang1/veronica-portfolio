@@ -1,6 +1,6 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
+import { Maximize, Pause, Play } from "lucide-react";
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Slideshow, type ISlide } from "./slideshow";
@@ -61,6 +61,18 @@ function VideoPlayer({ src, poster, alt }: { src: string; poster?: string; alt: 
     }
   };
 
+  // Native fullscreen player; iPhone Safari only supports it on the video element itself.
+  const fullscreen = () => {
+    const el = videoRef.current as
+      | (HTMLVideoElement & { webkitEnterFullscreen?: () => void })
+      | null;
+    if (!el) return;
+    if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+    else el.webkitEnterFullscreen?.();
+    userPaused.current = false;
+    el.play().catch(() => {});
+  };
+
   const fractionAt = (clientX: number) => {
     const rect = barRef.current!.getBoundingClientRect();
     return Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
@@ -84,7 +96,7 @@ function VideoPlayer({ src, poster, alt }: { src: string; poster?: string; alt: 
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onClick={toggle}
-        className="absolute inset-0 size-full object-cover cursor-pointer"
+        className="absolute inset-0 size-full object-cover [&:fullscreen]:object-contain [&:-webkit-full-screen]:object-contain cursor-pointer"
       />
 
       {/* Controls show on hover or keyboard focus; always visible on touch screens. */}
@@ -145,6 +157,15 @@ function VideoPlayer({ src, poster, alt }: { src: string; poster?: string; alt: 
             </span>
           )}
         </div>
+
+        <button
+          type="button"
+          onClick={fullscreen}
+          aria-label="Full screen"
+          className="flex justify-center items-center bg-white/15 hover:bg-white/30 rounded-full size-7 text-white transition-colors shrink-0"
+        >
+          <Maximize size={13} />
+        </button>
       </div>
     </>
   );

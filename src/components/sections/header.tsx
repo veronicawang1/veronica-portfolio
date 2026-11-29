@@ -83,15 +83,15 @@ export function Header({ data }: { data: Record<string, string> }) {
             className="-z-10 absolute w-[min(560px,90%)] h-[min(300px,36%)]"
             style={{ background: "radial-gradient(ellipse at center, rgba(8,8,14,0.85) 0%, rgba(8,8,14,0.6) 45%, transparent 72%)" }}
           />
-          <p className="text-[min(10px,1.75vw)] text-primary/85">
+          <p className="text-[min(10px,1.75vw)] text-primary/85 pointer-events-auto select-text">
             <LetterDrop text={GREETING} font={SMALL} start={TEXT_START} />
           </p>
 
-          <h1 className="mt-[5px] text-[min(14px,2.3vw)]">
+          <h1 className="mt-[5px] text-[min(14px,2.3vw)] pointer-events-auto select-text">
             <LetterDrop text={NAME} font={BLOCK} start={nameStart} />
           </h1>
           {data.HEADLINE && (
-            <h2 className="mt-2 font-mono font-normal text-[#c9b8ff] text-xs sm:text-sm">{data.HEADLINE}</h2>
+            <h2 className="mt-2 font-mono font-normal text-[#c9b8ff] text-xs sm:text-sm pointer-events-auto select-text">{data.HEADLINE}</h2>
           )}
 
           <div className="flex items-center gap-2 pt-2 text-sm pointer-events-auto">

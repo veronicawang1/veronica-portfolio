@@ -113,7 +113,7 @@ function Wall({
   className: string;
 }) {
   return (
-    <div className={`isolate relative w-full ${className}`}>
+    <div className={`isolate relative w-full select-none ${className}`}>
       <Strings paths={STRINGS[layout]} />
 
       {PHOTOS.map((photo, i) => {
