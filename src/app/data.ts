@@ -108,7 +108,7 @@ export const DATA = {
       POSITION: "Student Researcher",
       COMPANY: "The Movement Lab",
       LOCATION: "Stanford, CA",
-      DURATION: "August 2026 – Present",
+      DURATION: "September 2026 – Present",
       ADVISORS: ["Takara Truong", "Dr. Karen Liu"],
       DESCRIPTION: [
         "Benchmarking recent training methods for whole-body motion tracking (SuperMimic, XMimic, etc.) with PPO in Isaac Lab, including LoRA fine-tuning on NVIDIA's G1 tracker, and comparing how each holds up through MuJoCo sim-to-sim and on hardware.",
@@ -132,7 +132,7 @@ export const DATA = {
 
     "Boeing": {
       COMPANY: "Boeing, Seattle WA",
-      POSITION: "Software Engineering Intern",
+      POSITION: "Software Engineer Intern",
       LOCATION: "Seattle, WA",
       DURATION: "June 2026 – August 2026",
       DESCRIPTION: [
