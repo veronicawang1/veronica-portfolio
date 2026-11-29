@@ -70,7 +70,7 @@ const QUANTUM_SLIDES: ISlide[] = [
 export const DATA = {
   HEADER: {
     NAME: "Veronica",
-    HEADLINE: "physical ai · world modeling · gaming",
+    HEADLINE: "physical ai · world modeling · gen ai",
     RESUME: "https://docs.google.com/document/d/1Ld-0XXw_m3DoWbWHBt-_Nu_pYI7akThw6MINYp9Td3E/edit",
     EMAIL: "mailto:veronicawang2007@gmail.com",
     GITHUB: "https://github.com/veronicawang1",
@@ -79,7 +79,7 @@ export const DATA = {
 
   ABOUT_ME: {
     INTRO:
-      "Hi! I'm Veronica, a CS student at Stanford. I'm drawn to problems relating to visual perception, stemming from my interests in both computer vision and art. I'm especially interested in using diffusion and generative AI to build realistic world models to use in fields like robotic training, art, games, and HCI. I'm currently conducting robotics research at The Movement Lab at Stanford, where I'm advised by Takara Truong and Dr. Karen Liu. I've also conducted research for surgical video understanding (with Dr. Jinendra Ekanayake from Stanford School of Medicine) and quantum computing (with Dr. Thomas Cohen and Hyunwoo Oh at the University of Maryland). In the summer of 2026, I did an internship at Boeing where I worked on operating system design for the P-8 aircraft and helped deploy local LLMs. Outside of research, I love spending time on graphic design and studio art.",
+      "I center my work around the belief that one of the greatest barriers for human connection is locality. Since the tech for teleportation isn't due for at least a few more generations, my current goal is to mitigate this problem through simulation! I'm currently doing this in the fields of physical AI, XR, and gen AI at Stanford AI Lab (SAIL) and Stanford Graduate School of Education. Feel free to reach out and thanks for visiting!",
     BLOG: "",
   },
 
@@ -131,7 +131,7 @@ export const DATA = {
     },
 
     "Boeing": {
-      COMPANY: "Boeing",
+      COMPANY: "Boeing, Seattle WA",
       POSITION: "Software Engineering Intern",
       LOCATION: "Seattle, WA",
       DURATION: "June 2026 – August 2026",
@@ -163,7 +163,6 @@ export const DATA = {
   PROJECTS: {
     "Blackwell: Agentic Surgery Environments": {
       SLUG: "blackwell",
-      VENUE: "AI Agents Hackathon",
       DESCRIPTION: [
         "Co-developed BLACKWELL, an AI-powered VR surgical simulation prototype that converts natural-language requests into interactive practice environments.",
         "Combined an Anthropic-powered agent, anatomical asset retrieval, and MCP tools to assemble procedure-specific scenes with instructional annotations.",
@@ -180,7 +179,6 @@ export const DATA = {
       SLUG: "surgical-phase-recognition",
       PAPER: "/posters_papers/cs231n-paper.pdf",
       POSTER: "/posters_papers/cs231n-poster.pdf",
-      VENUE: "Stanford University · CS231N",
       COLLABORATORS: ["Emily Oberleitner", "Nicole Wong", "Dr. Jinendra Ekanayake"],
       DESCRIPTION: [
         "Collaborated with Stanford School of Medicine.",
@@ -204,7 +202,6 @@ export const DATA = {
     "EvolveGCN-T: Self-Attention for Dynamic Graph Weight Evolution": {
       SLUG: "evolvegcn-t",
       PAPER: "/posters_papers/cs229-paper.pdf",
-      VENUE: "Stanford University · CS229",
       COLLABORATORS: ["Victoria Yang", "Kaci Morris"],
       DESCRIPTION: [
         "Proposed EvolveGCN-T, replacing EvolveGCN's GRU-based weight evolution with a Transformer encoder that self-attends over the explicit history of GCN weight matrices rather than node embeddings.",
@@ -228,7 +225,6 @@ export const DATA = {
     "JobShield: Detecting Fraudulent Job Postings": {
       SLUG: "jobshield",
       POSTER: "/posters_papers/jobshield-poster.pdf",
-      VENUE: "Stanford University · Team 19",
       COLLABORATORS: ["Yohannes Aklilu", "Anna Roth", "Anayochukwu Edwin Uche", "Victoria Yang"],
       DESCRIPTION: [
         "Built a full-stack job posting platform with a three-layer fraud detection pipeline targeting real malware attack vectors (OtterCookie, FlexibleFerret) that have been active since 2024.",
@@ -292,7 +288,6 @@ export const DATA = {
 
     "Chimes: Assistive Audio ID Device": {
       SLUG: "chimes",
-      VENUE: "Chimes · Volunteering",
       TAGS: ["engineering", "microcontroller"] as ProjectTag[],
       DESCRIPTION: [
         "Designed an RFID-based audio identification device for visually impaired custodial employees at Chimes, a nonprofit employing people with disabilities — helping workers safely distinguish cleaning chemicals without relying on color or label recognition.",
@@ -305,7 +300,7 @@ export const DATA = {
         "30.1% faster ID",
         "6-participant user study",
       ],
-      TECH_STACK: ["ESP32", "RFID", "ESP-NOW", "C++", "Arduino", "OnShape", "CAD", "3D Printing", "Raspberry Pi"],
+      TECH_STACK: ["ESP32", "RFID", "ESP-NOW", "C++", "Arduino", "OnShape", "3D Printing", "Raspberry Pi"],
       VIDEO: "/video_clips/chimes-clip.mp4",
       IMAGE: ChimesPoster,
       HIDDEN: false,
@@ -327,31 +322,36 @@ export const DATA = {
   },
 
   SKILLS: {
-    Languages: ["Python", "JavaScript", "TypeScript", "HTML/CSS", "LaTeX", "C++", "C", "Java", "x86"],
-    "Robotics & Simulation": [
+    Languages: [
+      "Python",
+      "C++",
+      "C",
+      "Java",
+      "JavaScript",
+      "TypeScript",
+      "HTML/CSS",
+      "LaTeX",
+      "x86",
+    ],
+    "Robotics & Sim": [
       "Isaac Lab",
-      "Reinforcement Learning",
-      "Motion Capture",
-      "LIDAR",
+      "RL",
+      "MoCap",
+      "MuJoCo",
+      "SOMA",
       "NVIDIA Warp",
       "Newton",
       "Unity",
       "Blender",
-      "WebXR",
     ],
-    "ML & AI": [
+    ML: [
       "PyTorch",
       "Scikit-learn",
-      "ResNet50",
-      "Transformers",
-      "RNNs",
-      "Graph Neural Networks",
-      "MS-TCN",
-      "TF-IDF",
-      "Viterbi Decoding",
       "Weights & Biases",
+      "NumPy",
+      "SciPy",
     ],
-    "Web & Full-Stack": [
+    Web: [
       "React.js",
       "Next.js",
       "Node.js",
@@ -363,7 +363,6 @@ export const DATA = {
       "PostgreSQL",
       "MongoDB",
       "Supabase",
-      "Excel",
     ],
     "Cloud & Tools": [
       "AWS",
@@ -373,12 +372,6 @@ export const DATA = {
       "Docker",
       "CVAT",
     ],
-    "Quantum & Scientific Computing": [
-      "Adiabatic state preparation",
-      "Quantum simulation",
-      "NumPy",
-      "SciPy",
-    ],
     Engineering: [
       "OnShape",
       "Fusion 360",
@@ -387,9 +380,15 @@ export const DATA = {
       "Soldering",
       "Arduino",
       "Raspberry Pi",
-      "CNC",
+      "CNC Milling",
     ],
-    Design: ["Figma", "Procreate", "Procreate Dreams"],
+    Design: [
+      "Figma",
+      "Procreate",
+      "Procreate Dreams",
+      "DaVinci Resolve",
+      "Adobe Lightroom",
+    ],
   },
 
   ART: {
@@ -448,13 +447,6 @@ export const DATA = {
         image: "/art/duckling.jpg",
       },
       {
-        title: "Greater",
-        medium: "Colored pencil",
-        year: "2022",
-        award: "Congressional Art Contest — Best Drawing, Poolesville HS",
-        image: "/art/greater.png",
-      },
-      {
         title: "Triptych",
         medium: "Ink and digital",
         year: "2024",
@@ -510,7 +502,7 @@ export const DATA = {
         image: "/art/forrest-wip.jpg",
       },
       {
-        title: "Pebbles",
+        title: "Untitled",
         medium: "Oil on gessobord",
         year: "2022",
         image: "/art/pebbles.jpg",
@@ -575,43 +567,43 @@ export const DATA = {
       {
         publication: "Blue Marble Review",
         title: "Forrest",
-        description: "Issue 36 cover",
+        description: "Issue 36",
         year: "2024",
         url: "https://bluemarblereview.com/wp-content/uploads/2024/12/dec-2024-issue36-compressed.pdf",
       },
       {
         publication: "Oil Painters of America",
         title: "Turbulence",
-        description: "16\"×20\" oil — Show #84271",
+        description: "Show #84271",
         year: "2024",
         url: "https://blog.oilpaintersofamerica.com/show-gallery/?show=84271&pagenum=2",
       },
       {
         publication: "Congressional Art Contest",
         title: "Greater",
-        description: "Best Drawing — Poolesville HS, Rep. David Trone MD-06",
+        description: "Best Drawing — Rep. David Trone MD-06",
         year: "2022",
         url: "https://mocoshow.com/2022/06/07/mcps-students-win-congressional-art-contest/",
       },
       {
         publication: "FWS Junior Duck Stamp",
         title: "Long-tailed Duck",
-        description: "MD State runner-up — national traveling display",
+        description: "National traveling display",
         year: "2022",
         url: "https://www.fws.gov/sites/default/files/documents/JDS%20Placing%20Art%202022.pdf",
       },
       {
         publication: "FWS Junior Duck Stamp",
         title: "White-cheeked Pintails",
-        description: "MD State runner-up — national traveling display",
+        description: "National traveling display",
         year: "2023",
         url: "https://www.fws.gov/sites/default/files/documents/JDS-MD-Placing-Art-2023-blackwater-nwr_1.pdf",
       },
       {
         publication: "Celebrating Art Magazine",
-        title: "Summer",
-        description: "High Merit — Summer 2021",
-        year: "2021",
+        title: "High Merit",
+        description: "Summer 2021",
+        year: "",
         url: "https://www.celebratingart.com/high-merit",
       },
     ],

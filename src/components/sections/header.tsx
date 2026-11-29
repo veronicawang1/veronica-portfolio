@@ -70,8 +70,9 @@ export function Header({ data }: { data: Record<string, string> }) {
     // Spans the full window width and clips sideways, so photos flying in from
     // off screen never make the page scroll horizontally.
     <section className="left-1/2 relative flex justify-center pt-[23px] w-screen overflow-x-clip -translate-x-1/2">
-      {/* Grows past the page column on wide windows, but stays within the window's width and height. */}
-      <div className="relative w-[min(1240px,calc(100vw-32px),max(640px,calc((100svh-150px)*1.5)))] max-sm:w-[calc(100vw-32px)] shrink-0">
+      {/* Grows past the page column on wide windows, but stays within the window's width and height. 
+          On phones it keeps the same side padding as the text below it. */}
+      <div className="relative w-[min(1240px,calc(100vw-32px),max(640px,calc((100svh-150px)*1.5)))] max-sm:w-[calc(100vw-64px)] shrink-0">
         <CollageBoard />
 
         {/* Greeting and links sit in the clearing at the middle of the wall from the very first

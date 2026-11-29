@@ -35,8 +35,9 @@ const BASKET_FRONT_H = BASKET_FRONT.length * PX;
 const BASKET_RIM = BASKET_FRONT_H - 4; // top of the front rim, px above the floor
 
 const HOUSE_RIGHT = 16; // px from the right of the window
-const HOUSE_W = HOUSE[0].length * PX;
-const HOUSE_DOOR = (HOUSE_PEEK.col + 7) * PX; // px from the house's left to the doorway's center
+const HOUSE_PX = PX;
+const HOUSE_W = HOUSE[0].length * HOUSE_PX;
+const HOUSE_DOOR = (HOUSE_PEEK.col + 7) * HOUSE_PX; // px from the house's left to the doorway's center
 
 const KINDS: Record<
   ToyKind,
@@ -77,7 +78,15 @@ const rand = (min: number, max: number) => min + Math.random() * (max - min);
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
 // One <rect> per horizontal run of same-colored pixels.
-const PixelArt = memo(function PixelArt({ rows, flip }: { rows: string[]; flip?: boolean }) {
+const PixelArt = memo(function PixelArt({
+  rows,
+  flip,
+  px = PX,
+}: {
+  rows: string[];
+  flip?: boolean;
+  px?: number;
+}) {
   const rects: React.ReactNode[] = [];
   rows.forEach((row, y) => {
     let x = 0;
@@ -94,8 +103,8 @@ const PixelArt = memo(function PixelArt({ rows, flip }: { rows: string[]; flip?:
 
   return (
     <svg
-      width={rows[0].length * PX}
-      height={rows.length * PX}
+      width={rows[0].length * px}
+      height={rows.length * px}
       viewBox={`0 0 ${rows[0].length} ${rows.length}`}
       shapeRendering="crispEdges"
       className="block"
@@ -457,8 +466,9 @@ export default function Puppy() {
     const onPixel = (e: MouseEvent, el: HTMLElement | null, rows: string[], flip = false) => {
       if (!el || (e.target as Element).closest?.("[data-toy]")) return false;
       const rect = el.getBoundingClientRect();
-      let col = Math.floor((e.clientX - rect.left) / PX);
-      const row = Math.floor((e.clientY - rect.top) / PX);
+      const scale = rect.width / rows[0].length;
+      let col = Math.floor((e.clientX - rect.left) / scale);
+      const row = Math.floor((e.clientY - rect.top) / scale);
       if (flip) col = rows[0].length - 1 - col;
       const pixel = rows[row]?.[col];
       return pixel !== undefined && pixel !== ".";
@@ -645,12 +655,12 @@ export default function Puppy() {
         {inside && napping && !reduceMotion && (
           <div
             className="absolute font-mono text-[#5c3a24] text-xs"
-            style={{ left: HOUSE_DOOR + 6 * PX, top: (HOUSE_PEEK.row - 2) * PX }}
+            style={{ left: HOUSE_DOOR + 6 * HOUSE_PX, top: (HOUSE_PEEK.row - 2) * HOUSE_PX }}
           >
             <Snores />
           </div>
         )}
-        <PixelArt rows={houseRows} />
+        <PixelArt rows={houseRows} px={HOUSE_PX} />
       </div>
 
       {/* Back and front are separate layers so toys in the basket sit between them.

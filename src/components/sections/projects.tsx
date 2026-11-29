@@ -122,19 +122,6 @@ export function Projects({
                     )}
                   </p>
                 </div>
-
-                {value.HIGHLIGHTS && value.HIGHLIGHTS.length > 0 && (
-                  <ul className="flex flex-col gap-1 shrink-0 text-right">
-                    {value.HIGHLIGHTS.map((h, i) => (
-                      <li
-                        key={i}
-                        className="whitespace-nowrap chip"
-                      >
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </div>
 
               <ProjectMedia video={value.VIDEO} image={value.IMAGE} slides={value.SLIDES} alt={key} />

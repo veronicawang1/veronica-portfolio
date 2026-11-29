@@ -35,10 +35,10 @@ export const metadata: Metadata = {
     apple: "/favicon_io/apple-touch-icon.png",
   },
   title: "Veronica Wang",
-  description: "CS student at Stanford working on robot learning, world models, and games.",
+  description: "CS student at Stanford working on robot learning, world models, and gen AI.",
   openGraph: {
-    title: "Veronica Wang | Robotics, World Models & Games",
-    description: "CS student at Stanford working on robot learning, world models, and games.",
+    title: "Veronica Wang | Robotics, World Models & Gen AI",
+    description: "CS student at Stanford working on robot learning, world models, and gen AI.",
     url: "https://veronica-wang.vercel.app",
     type: "website",
     images: [

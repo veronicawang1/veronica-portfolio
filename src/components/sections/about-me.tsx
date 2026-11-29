@@ -5,7 +5,7 @@ export function AboutMe({ data }: { data: Record<string, string> }) {
     <div id="aboutme" className="py-10">
       <SectionHeading index="01">about me</SectionHeading>
 
-      <p className="flex flex-col gap-2 mt-4 font-normal text-muted-foreground text-base text-justify">
+      <p className="flex flex-col gap-2 mt-4 font-normal text-foreground text-base text-justify">
         <span>{data.INTRO}</span>
 
         {/* <span>{data.BLOG}</span> */}

@@ -235,7 +235,7 @@ export function Art({ data }: { data: IArtData }) {
                   <ExternalLink size={11} className="shrink-0" />
                 </a>
                 <p className="text-xs text-muted-foreground">
-                  {item.title} · {item.description} · {item.year}
+                  {[item.title, item.description, item.year].filter(Boolean).join(" · ")}
                 </p>
               </div>
             </li>

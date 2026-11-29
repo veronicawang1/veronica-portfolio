@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import AsciiVeil from "./ascii-veil";
 
 const SECTIONS = [
@@ -15,7 +15,7 @@ const SECTIONS = [
 const TRACK = 18; // rows in the scroll gauge
 
 // Fills the empty margins beside the page column on wide screens: the purple ASCII glow
-// runs down both edges, a section index sits on the left and a scroll gauge on the right.
+// runs down both edges, a section index sits on the left and a draggable scroll gauge on the right.
 // All of it stays hidden over the photo wall and fades in once the page scrolls past it.
 export function SideRails() {
   const [shown, setShown] = useState(false);
@@ -47,6 +47,17 @@ export function SideRails() {
       window.removeEventListener("resize", update);
     };
   }, []);
+
+  // Dragging (or clicking) along the gauge scrolls the page to that point.
+  const track = useRef<HTMLPreElement>(null);
+  const dragging = useRef(false);
+  const scrub = (e: PointerEvent) => {
+    const rect = track.current?.getBoundingClientRect();
+    if (!rect) return;
+    const at = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+    const range = document.documentElement.scrollHeight - window.innerHeight;
+    window.scrollTo({ top: at * range });
+  };
 
   const fadeIn = `transition-opacity duration-500 ${shown ? "opacity-100" : "opacity-0 pointer-events-none"}`;
   const marker = Math.round(progress * (TRACK - 1));
@@ -90,9 +101,26 @@ export function SideRails() {
 
       <div
         aria-hidden="true"
-        className={`fixed top-1/2 right-[max(1.5rem,calc(12.5vw-2rem))] -translate-y-1/2 max-xl:hidden font-mono text-xs text-center leading-[1.15] ${fadeIn}`}
+        className={`fixed top-1/2 right-[max(0.5rem,calc(12.5vw-3rem))] -translate-y-1/2 max-xl:hidden font-mono text-xs text-center leading-[1.15] ${fadeIn}`}
       >
-        <pre className="font-mono text-muted-foreground/40">
+        <pre
+          ref={track}
+          className="px-4 font-mono text-muted-foreground/40 cursor-grab active:cursor-grabbing select-none touch-none"
+          onPointerDown={(e) => {
+            dragging.current = true;
+            e.currentTarget.setPointerCapture(e.pointerId);
+            scrub(e);
+          }}
+          onPointerMove={(e) => {
+            if (dragging.current) scrub(e);
+          }}
+          onPointerUp={() => {
+            dragging.current = false;
+          }}
+          onPointerCancel={() => {
+            dragging.current = false;
+          }}
+        >
           {Array.from({ length: TRACK }, (_, row) => (
             <div key={row} className={row === marker ? "text-[#c9b8ff]" : undefined}>
               {row === marker ? "█" : "│"}

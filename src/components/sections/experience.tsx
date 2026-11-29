@@ -62,10 +62,7 @@ export function Experience({
               <div className="flex sm:flex-row flex-col justify-between items-start">
                 <div>
                   <p className="font-mono font-medium text-[#fff3cc] text-base leading-snug">
-                    {value.POSITION}{" "}
-                    <span className="max-sm:mb-2 ml-2 align-middle chip">
-                      {value.LOCATION}
-                    </span>
+                    {value.POSITION}
                   </p>
                   <p className="flex items-center gap-3 mt-1 font-mono text-muted-foreground text-xs">
                     {value.COMPANY && (
@@ -119,17 +116,6 @@ export function Experience({
                 {value.DESCRIPTION.map((desc, index) => (
                   <li key={index}>
                     <span>{desc}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <ul className="flex flex-wrap items-center gap-2 mt-2 pl-3">
-                {value.TECH_STACK.map((tech, index) => (
-                  <li
-                    key={index}
-                    className="chip"
-                  >
-                    {tech}
                   </li>
                 ))}
               </ul>
