@@ -111,10 +111,10 @@ export const DATA = {
       DURATION: "August 2026 – Present",
       ADVISORS: ["Takara Truong", "Dr. Karen Liu"],
       DESCRIPTION: [
-        "Capturing expressive mocap and retargeting it to the Fauna Sprout, cleaning up balance, foot-contact, and joint-limit artifacts.",
-        "Training whole-body motion trackers with PPO by fine-tuning a LoRA adapter on NVIDIA's G1 tracker, tuning rewards, terminations, and domain randomization.",
-        "Taking policies from Isaac Lab to MuJoCo to hardware, where Sprout tracks over a minute of a LAFAN1 dance.",
-        "Building agent-driven teleoperation for an AgiBot humanoid (pick-and-place, door opening) with depth and LiDAR data.",
+        "Benchmarking recent training methods for whole-body motion tracking (SuperMimic, XMimic, etc.) with PPO in Isaac Lab, including LoRA fine-tuning on NVIDIA's G1 tracker, and comparing how each holds up through MuJoCo sim-to-sim and on hardware.",
+        "Training guided diffusion policies for stair climbing and other traversal skills, building toward humanoids that can transport themselves anywhere.",
+        "Developing compliant locomotion policies on the Fauna Sprout to reduce the hard stomps and bounces that retargeters and SOTA trackers struggle with. Tuning rewards, terminations, and domain randomization on the LAFAN1 dance motion.",
+        "Building a toolkit for agentic teleoperation of an AgiBot A3 Ultra over ROS 2, using depth and LiDAR data for tasks like pick-and-place and door opening.",
       ],
       TECH_STACK: ["Isaac Lab", "MuJoCo", "PPO", "LoRA", "Motion Retargeting", "Motion Capture", "Sim-to-Real", "Domain Randomization", "ROS 2", "LiDAR"],
     },
@@ -125,7 +125,7 @@ export const DATA = {
       LOCATION: "Stanford, CA",
       DURATION: "September 2026 – Present",
       DESCRIPTION: [
-        "Developing virtual experiences with Unity and Blender MCPs for the Futuring for Equity Lab on the Quest 3.",
+        "Developing educational VR experiences with Unity and Blender for the Quest 3 with the Futuring for Equity Lab.",
       ],
       TECH_STACK: ["Unity", "Blender", "MCP", "Meta Quest 3", "VR"],
     },
@@ -137,7 +137,7 @@ export const DATA = {
       DURATION: "June 2026 – August 2026",
       DESCRIPTION: [
         "Worked on operating system design for the P-8 aircraft mission computer. Validated kernel crash persistence and designed a live serial logging system, allowing states and logs across 45 systems to be preserved.",
-        "Wired active ports for Lantronix console servers and designed an approach to log each console session with tmux/telnet session management, systemd startup, and logrotate for organized data management.",
+        "Wired active ports for Lantronix console servers and designed an approach to log each console session with tmux session management, systemd startup, and logrotate for organized data management.",
         "Prototyped a locally hosted Bonsai LLM workflow for analyzing historical diagnostic logs while keeping critical data internal, saving engineers ~30% time during debugging.",
       ],
       TECH_STACK: ["C", "C++", "Python", "Bash", "Perl", "Linux", "Local LLMs", "Mission Systems", "Virtual Integration"],
