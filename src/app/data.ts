@@ -70,7 +70,7 @@ const QUANTUM_SLIDES: ISlide[] = [
 export const DATA = {
   HEADER: {
     NAME: "Veronica",
-    HEADLINE: "physical ai · world modeling · gen ai",
+    HEADLINE: "physical ai · xr · gen ai",
     RESUME: "https://docs.google.com/document/d/1Ld-0XXw_m3DoWbWHBt-_Nu_pYI7akThw6MINYp9Td3E/edit",
     EMAIL: "mailto:veronicawang2007@gmail.com",
     GITHUB: "https://github.com/veronicawang1",
