@@ -21,9 +21,6 @@ export function Education({ data }: { data: IEducationEntry[] }) {
                   <p className="font-mono font-medium text-[#fff3cc] text-base leading-snug">{entry.SCHOOL}</p>
                   <p className="text-sm text-muted-foreground mt-0.5">
                     {entry.DEGREE}
-                    <span className="ml-2 chip">
-                      {entry.LOCATION}
-                    </span>
                   </p>
                 </div>
                 <p className="max-sm:mt-1 font-mono text-muted-foreground text-xs">{entry.DURATION}</p>

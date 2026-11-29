@@ -62,16 +62,16 @@ export function SideRails() {
   const fadeIn = `transition-opacity duration-500 ${shown ? "opacity-100" : "opacity-0 pointer-events-none"}`;
   const marker = Math.round(progress * (TRACK - 1));
   // The glow shows only along the two edges and thins out toward the page column.
-  const edges = "linear-gradient(to right, black 0%, transparent 21%, transparent 79%, black 100%)";
+  const edges = "linear-gradient(to right, black 0%, black 6%, transparent 25%, transparent 75%, black 94%, black 100%)";
 
   return (
     <div className="max-lg:hidden">
       <div
         aria-hidden="true"
-        className={`fixed inset-0 z-[-1] ${shown ? "opacity-45" : "opacity-0"} transition-opacity duration-700`}
+        className={`fixed inset-0 z-[-1] ${shown ? "opacity-80" : "opacity-0"} transition-opacity duration-700`}
         style={{ maskImage: edges, WebkitMaskImage: edges }}
       >
-        <AsciiVeil fade={false} />
+        <AsciiVeil fade={false} lift={0.1} />
       </div>
 
       <nav
