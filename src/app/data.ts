@@ -79,7 +79,7 @@ export const DATA = {
 
   ABOUT_ME: {
     INTRO:
-      "I center my work around the belief that one of the greatest barriers for human connection is locality. Since the tech for teleportation isn't due for a few more generations, my current goal is to mitigate this problem through simulation! I'm currently researching this in the fields of physical AI, XR, and gen AI at Stanford AI Lab (SAIL) and Stanford Graduate School of Education. Feel free to reach out, and thanks for visiting!",
+      "I center my work around the belief that one of the greatest barriers to human connection is locality. Since the tech for teleportation isn't due for a few more generations, my current goal is to mitigate this problem through simulation! I'm currently researching this in the fields of physical AI, XR, and gen AI at Stanford AI Lab (SAIL) and Stanford Graduate School of Education. Feel free to reach out, and thanks for visiting!",
     BLOG: "",
   },
 
