@@ -34,6 +34,29 @@ function LetterDrop({ text, font, start }: { text: string; font: AsciiFont; star
   );
 }
 
+// Lucide has no brand icons, so this draws Spotify's mark in the same stroke style, drawn a little larger.
+function SpotifyIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="28"
+      height="28"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <path d="M5 9.2c4.5-1.5 9.8-1.1 13.8 1.3" />
+      <path d="M6 12.8c3.8-1.1 8-.7 11 1.1" />
+      <path d="M7.2 16.2c2.9-.8 5.8-.5 8.3.9" />
+    </svg>
+  );
+}
+
 const GREETING = "hi there! i'm";
 const NAME = "veronica";
 
@@ -63,6 +86,9 @@ export function Header({ data }: { data: Record<string, string> }) {
     </MovingElement>,
     <MovingElement key="linkedin" change={() => handleChange(data.LINKEDIN)} ariaLabel="Linkedin">
       <Linkedin />
+    </MovingElement>,
+    <MovingElement key="spotify" change={() => handleChange(data.SPOTIFY)} ariaLabel="Spotify">
+      <SpotifyIcon />
     </MovingElement>,
   ];
 

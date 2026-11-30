@@ -75,6 +75,7 @@ export const DATA = {
     EMAIL: "mailto:veronicawang2007@gmail.com",
     GITHUB: "https://github.com/veronicawang1",
     LINKEDIN: "https://www.linkedin.com/in/veronica-wang1/",
+    SPOTIFY: "https://open.spotify.com/user/fiiqihswvgi92s8kgr1v6wnu2",
   },
 
   ABOUT_ME: {
